@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=none">
+    <title>Peppa Pig Toss Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="aviso-orientacao">
+        <div class="icone-gira">🔄📱</div>
+        <h2>Gire o seu celular</h2>
+        <p>Por favor, deite o aparelho para jogar em Modo Paisagem.</p>
+    </div>
+
+    <div class="cenario-vila">
+        <div class="sol-feliz"></div>
+
+        <div class="nuvem n1"></div>
+        <div class="nuvem n2"></div>
+        <div class="nuvem n3"></div>
+        <div class="nuvem n4"></div>
+
+        <div class="colina colina-fundo">
+            <div class="arvore-vila af1">
+                <div class="copa"></div>
+                <div class="tronco"></div>
+            </div>
+            <div class="arvore-vila af2">
+                <div class="copa"></div>
+                <div class="tronco"></div>
+            </div>
+        </div>
+
+        <div class="colina colina-frente">
+            <div class="casa-peppa-fundo">
+                <div class="telhado"></div>
+                <div class="chamine"></div>
+                <div class="janela j1"></div>
+                <div class="janela j2"></div>
+                <div class="porta"></div>
+            </div>
+        </div>
+
+        <div class="estrada-vila"></div>
+
+        <div class="cerca-vila">
+            <div class="ripa"></div><div class="ripa"></div><div class="ripa"></div>
+            <div class="ripa"></div><div class="ripa"></div><div class="ripa"></div>
+            <div class="ripa"></div><div class="ripa"></div><div class="ripa"></div>
+        </div>
+
+        <div class="arvore-vila a1">
+            <div class="copa"></div>
+            <div class="tronco"></div>
+        </div>
+        <div class="arvore-vila a2">
+            <div class="copa"></div>
+            <div class="tronco"></div>
+        </div>
+
+        <div class="familia-pig-fundo">
+            <div class="membro-familia papai-pig">
+                <div class="c-papai"><div class="oculos"></div></div>
+                <div class="v-papai"></div>
+            </div>
+            <div class="membro-familia mamae-pig">
+                <div class="c-mamae"></div>
+                <div class="v-mamae"></div>
+            </div>
+            <div class="membro-familia george-pig">
+                <div class="c-george"></div>
+                <div class="v-george"></div>
+                <div class="dinossauro">🦖</div>
+            </div>
+        </div>
+    </div>
+    
+    <h1 id="titulo-jogo">Acerte o Cesto</h1>
+
+    <div id="container-status">
+        <div id="painel-fase">Fase: <span id="fase-atual">1</span></div>
+        <div id="placar">Acertos: <span id="pontos">0</span>/30</div>
+        <div id="vidas-painel">
+            <span class="coracao" id="v1">🐷</span>
+            <span class="coracao" id="v2">🐷</span>
+            <span class="coracao" id="v3">🐷</span>
+        </div>
+    </div>
+
+    <div id="tela-inicial">
+        <div class="painel-inicio">
+            <h2>Peppa Pig Toss 🐷🎵</h2>
+            <p>Clique/Toque e arraste para trás para lançar!</p>
+            <button class="btn-comecar" onclick="iniciarSomDoJogo(event)">COMEÇAR ▶</button>
+        </div>
+    </div>
+    
+    <div id="tela-game-over">
+        <div class="painel-fim">
+            <h2>FIM DE JOGO! 😵</h2>
+            <p>Você acertou <span id="pontos-finais">0</span> cesto(s)!</p>
+            <button id="btn-reiniciar" onclick="reiniciarJogo(event)">Jogar Novamente 🔄</button>
+        </div>
+    </div>
+
+    <svg id="caixa-mira">
+        <path id="arco-mira" d="" fill="none" stroke="url(#gradiente-arco)" stroke-width="4" stroke-dasharray="8,8" />
+        <defs>
+            <linearGradient id="gradiente-arco" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3498db" />
+                <stop offset="100%" stop-color="#e74c3c" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="peppa" id="boneco">
+        <div class="balao-pensamento" id="pensamento">...</div>
+        <div id="estrelas-tontura"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+
+        <div class="cabeca-peppa" id="cabeca">
+            <div class="orelha esq"></div><div class="orelha dir"></div>
+            <div class="focinho"></div>
+            <div class="olhos-peppa" id="olhos-normais">
+                <div class="olho-p"><div class="pupila"></div></div>
+                <div class="olho-p"><div class="pupila"></div></div>
+            </div>
+            <div class="olhos-dor-peppa" id="olhos-dor"><span>X</span><span>X</span></div>
+            <div class="boca-peppa neutra" id="boca"></div>
+        </div>
+
+        <div class="vestido-peppa">
+            <div class="braco-peppa esquerdo" id="braco-esquerdo"></div>
+            <div class="braco-peppa direito" id="braco-lancador"></div>
+            <div class="perna esq"><div class="sapato-peppa"></div></div>
+            <div class="perna dir"><div class="sapato-peppa"></div></div>
+        </div>
+    </div>
+
+    <div class="lixeira" id="lixeira">
+        <div class="tampa" id="tampa"></div>
+        <div class="corpo-lixeira" id="corpo-lixeira">
+            <div id="conteudo-lixeira"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

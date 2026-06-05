@@ -1,0 +1,482 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body {
+    background-color: #7cd1f9;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Arial', sans-serif;
+}
+
+/* ================= BLOQUEADOR PARA CELULAR EM PÉ ================= */
+#aviso-orientacao {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #ff69b4;
+    color: white;
+    z-index: 99999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.icone-gira {
+    font-size: 60px;
+    margin-bottom: 20px;
+    animation: rodarAviso 2s infinite ease-in-out;
+}
+
+@keyframes rodarAviso {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Força a ativação da tela de aviso se a tela estiver em modo Retrato (vertical) */
+@media (orientation: portrait) and (max-width: 1024px) {
+    #aviso-orientacao {
+        display: flex;
+    }
+}
+
+/* ================= COMPONENTES DE INTERFACE FLUIDA ================= */
+#tela-inicial,
+#tela-game-over {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#tela-inicial {
+    background-color: rgba(124, 209, 249, 0.98);
+}
+
+#tela-game-over {
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    backdrop-filter: blur(5px);
+}
+
+.painel-inicio,
+.painel-fim {
+    background-color: #fff;
+    padding: 40px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 20px;
+    text-align: center;
+    border: 5px solid #ff69b4;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.painel-fim {
+    background-color: #34495e;
+    border-color: #e74c3c;
+    color: white;
+}
+
+.btn-comecar,
+#btn-reiniciar {
+    background-color: #ffb6c1;
+    color: #fff;
+    border: 3px solid #ff69b4;
+    padding: 12px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    transition: transform 0.1s;
+}
+
+.btn-comecar:hover, #btn-reiniciar:hover {
+    transform: scale(1.03);
+}
+
+#btn-reiniciar {
+    background-color: #2ecc71;
+    border: none;
+}
+
+/* ================= CENÁRIO ADAPTATIVO ================= */
+.cenario-vila {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.sol-feliz {
+    position: absolute;
+    top: 5vh;
+    left: 8vw;
+    width: 80px;
+    height: 80px;
+    background-color: #ffde17;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #ffde17;
+}
+
+.nuvem {
+    position: absolute;
+    background-color: #ffffff;
+    height: 25px;
+    border-radius: 20px;
+    opacity: 0.75;
+    will-change: transform;
+    filter: drop-shadow(3px 4px 3px rgba(0,0,0,0.05));
+}
+
+.nuvem::before, .nuvem::after {
+    content: '';
+    position: absolute;
+    background-color: inherit;
+    border-radius: 50%;
+}
+.nuvem::before { width: 35px; height: 35px; top: -18px; left: 10px; }
+.nuvem::after { width: 28px; height: 28px; top: -14px; right: 10px; }
+
+.nuvem.n1 { width: 80px; top: 4vh; animation: percurso 25s infinite linear; }
+.nuvem.n2 { width: 100px; top: 12vh; animation: percurso 35s infinite linear; animation-delay: -5s; }
+.nuvem.n3 { width: 75px; top: 8vh; animation: percurso 30s infinite linear; animation-delay: -12s; }
+.nuvem.n4 { width: 90px; top: 16vh; animation: percurso 40s infinite linear; animation-delay: -18s; }
+
+@keyframes percurso {
+    0% { left: -150px; }
+    100% { left: 105vw; }
+}
+
+.colina {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+}
+.colina-fundo {
+    width: 140vw;
+    height: 45vh;
+    left: -20vw;
+    bottom: -5vh;
+    background-color: #6cb839;
+    opacity: 0.65;
+}
+.colina-frente {
+    width: 110vw;
+    height: 32vh;
+    right: -10vw;
+    bottom: -2vh;
+    background-color: #79c843;
+    z-index: 2;
+}
+
+.estrada-vila {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 35px;
+    background-color: #d2dae2;
+    border-top: 4px solid #b3bec9;
+    z-index: 3;
+}
+
+.cerca-vila {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100vw;
+    height: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    background: linear-gradient(to bottom, transparent 40%, #fff 40%, #fff 55%, transparent 55%);
+    z-index: 5;
+}
+.ripa {
+    width: 6px;
+    height: 100%;
+    background-color: #fff;
+    border: 1px solid #e1e8ed;
+    border-radius: 3px 3px 0 0;
+}
+
+.casa-peppa-fundo {
+    position: absolute;
+    top: -70px;
+    left: 45%;
+    width: 75px;
+    height: 75px;
+    background-color: #fff200;
+    border: 2px solid #dcd100;
+    z-index: 3;
+}
+.telhado {
+    position: absolute;
+    top: -36px;
+    left: -6px;
+    border-left: 44px solid transparent;
+    border-right: 44px solid transparent;
+    border-bottom: 36px solid #ee4036;
+}
+.chamine { position: absolute; top: -24px; right: 10px; width: 12px; height: 20px; background-color: #ee4036; }
+.janela { position: absolute; width: 16px; height: 16px; background-color: #b5e7a0; border: 1px solid #fff; }
+.janela.j1 { top: 12px; left: 10px; }
+.janela.j2 { top: 12px; right: 10px; }
+.porta { position: absolute; bottom: 0; left: 26px; width: 20px; height: 32px; background-color: #ee4036; }
+
+.arvore-vila { position: absolute; z-index: 4; }
+.arvore-vila .copa { width: 60px; height: 60px; background-color: #5cb85c; border-radius: 50%; }
+.arvore-vila .tronco { width: 10px; height: 30px; background-color: #8e6129; margin: -5px auto 0 auto; }
+.arvore-vila.a1 { left: 4%; bottom: 10vh; }
+.arvore-vila.a2 { right: 35%; bottom: 14vh; }
+
+.familia-pig-fundo {
+    position: absolute;
+    bottom: 25px;
+    left: 15%;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 4;
+    transform: scale(0.75);
+    transform-origin: bottom left;
+}
+.membro-familia { display: flex; flex-direction: column; align-items: center; }
+.sapatinhos-fundo { display: flex; gap: 2px; }
+.sapato-f { width: 10px; height: 5px; background: #000; border-radius: 3px 3px 0 0; }
+.papai-pig .c-papai { width: 45px; height: 40px; background: #ffb6c1; border: 2px solid #ff69b4; border-radius: 50%; }
+.papai-pig .v-papai { width: 50px; height: 55px; background: #3498db; border-radius: 20px 20px 0 0; }
+.mamae-pig .c-mamae { width: 40px; height: 36px; background: #ffb6c1; border: 2px solid #ff69b4; border-radius: 50%; }
+.mamae-pig .v-mamae { width: 45px; height: 50px; background: #f39c12; border-radius: 18px 18px 0 0; }
+.george-pig .c-george { width: 26px; height: 24px; background: #ffb6c1; border: 2px solid #ff69b4; border-radius: 50%; }
+.george-pig .v-george { width: 30px; height: 34px; background: #2ecc71; border-radius: 12px 12px 0 0; }
+.dinossauro { position: absolute; bottom: 8px; right: -12px; font-size: 14px; }
+
+/* ================= INTERFACE FIXA HUD SUPERIOR ================= */
+#titulo-jogo {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    text-align: center;
+    color: white;
+    z-index: 10;
+}
+
+#container-status {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: rgba(26, 188, 156, 0.95);
+    padding: 6px 20px;
+    border-radius: 25px;
+    z-index: 1500;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+}
+#painel-fase { background-color: #f1c40f; padding: 2px 8px; border-radius: 10px; color: #2c3e50; }
+#vidas-painel { display: flex; gap: 3px; }
+
+/* ================= ELEMENTOS DO GAMEPLAY (PEPPA E CESTO) ================= */
+.peppa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90px;
+    position: absolute;
+    left: 8vw;
+    bottom: 30px;
+    z-index: 10;
+    transform-origin: bottom center;
+}
+
+.cabeca-peppa {
+    width: 65px;
+    height: 55px;
+    background-color: #ffb6c1;
+    border: 3px solid #ff69b4;
+    border-radius: 50% 60% 50% 50%;
+    position: relative;
+    margin-bottom: -3px;
+    z-index: 3;
+}
+.cabeca-vermelha { background-color: #ff4d4d !important; }
+
+.focinho {
+    width: 26px;
+    height: 22px;
+    background-color: #ffb6c1;
+    border: 3px solid #ff69b4;
+    border-radius: 40%;
+    position: absolute;
+    top: 14px;
+    right: -14px;
+}
+
+.olhos-peppa { position: absolute; top: 6px; right: 12px; display: flex; gap: 4px; }
+.olho-p { width: 12px; height: 12px; background: white; border: 1px solid #ff69b4; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+.pupila { width: 4px; height: 4px; background: black; border-radius: 50%; }
+.olhos-dor-peppa { display: none; position: absolute; top: 6px; right: 12px; gap: 6px; font-size: 12px; font-weight: bold; color: #c0392b; }
+
+.boca-peppa {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 16px;
+    height: 8px;
+    border: 2px solid #ff69b4;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}
+.boca-peppa.dor-boca { border: none; width: 10px; height: 10px; background-color: #c0392b; border-radius: 50%; }
+
+.vestido-peppa {
+    width: 55px;
+    height: 65px;
+    background-color: #e74c3c;
+    border-radius: 25px 25px 5px 5px;
+    position: relative;
+    z-index: 2;
+}
+
+.braco-peppa {
+    width: 6px;
+    height: 35px;
+    background-color: #ffb6c1;
+    border: 1px solid #ff69b4;
+    position: absolute;
+    top: 15px;
+    border-radius: 3px;
+    transform-origin: top center;
+}
+.braco-peppa.esquerdo { left: -5px; transform: rotate(30deg); }
+.braco-peppa.direito { right: -5px; transform: rotate(-30deg); }
+.braco-peppa.esquerdo.dor-braco { transform: rotate(150deg) translateY(5px) !important; z-index: 10; }
+
+.perna { width: 5px; height: 15px; background-color: #ffb6c1; position: absolute; bottom: -15px; }
+.perna.esq { left: 15px; }
+.perna.dir { right: 15px; }
+.sapato-peppa { position: absolute; bottom: 0; left: -2px; width: 10px; height: 5px; background: #000; border-radius: 3px 3px 0 0; }
+
+.balao-pensamento {
+    position: absolute;
+    top: -65px;
+    background: white;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+    opacity: 0;
+    white-space: nowrap;
+    z-index: 100;
+}
+.balao-pensamento.visivel { opacity: 1; }
+
+#estrelas-tontura {
+    position: absolute;
+    top: -30px;
+    width: 70px;
+    display: none;
+    justify-content: space-between;
+    animation: girarEstrelas 1s infinite linear;
+}
+@keyframes girarEstrelas { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Cesto Alvo Móvel */
+.lixeira {
+    width: 75px;
+    height: 105px;
+    position: absolute;
+    right: 40px;
+    bottom: 30px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tampa {
+    width: 100%;
+    height: 15px;
+    background-color: #e74c3c;
+    border-radius: 5px 5px 2px 2px;
+    transform-origin: right bottom;
+    transition: transform 0.15s ease;
+}
+.tampa.abrir-tampa { transform: rotate(75deg) translateY(-5px); }
+
+.corpo-lixeira {
+    width: 100%;
+    height: 90px;
+    background-color: rgba(255, 255, 255, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 0 0 10px 10px;
+    backdrop-filter: blur(2px);
+    position: relative;
+    overflow: hidden;
+}
+.pisca-limpeza { background-color: rgba(46, 204, 113, 0.7) !important; }
+#conteudo-lixeira { width: 100%; height: 100%; position: relative; }
+
+/* Balística */
+.bolinha {
+    width: 14px;
+    height: 14px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.2);
+    z-index: 500;
+}
+
+.bolinha-interna {
+    width: 12px;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    position: absolute;
+}
+
+#caixa-mira {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1500;
+    display: none;
+}
